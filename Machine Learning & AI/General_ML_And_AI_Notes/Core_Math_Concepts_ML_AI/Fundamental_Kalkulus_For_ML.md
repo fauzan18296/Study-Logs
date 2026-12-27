@@ -1,8 +1,10 @@
-# Bab 1 — Fundamental Kalkulus untuk ML
+# 📘 Bab 1 — Fundamental Kalkulus untuk ML
 
-**Kenapa kamu perlu ini:** hampir semua algoritma ML modern dilatih dengan cara yang sama — definisikan *loss function* (seberapa jelek prediksi model), lalu cari parameter yang bikin loss itu sekecil mungkin. Alat buat "mencari yang paling kecil" itu ya kalkulus, spesifiknya **turunan** dan **gradient descent**.
+[![Tonton Video Fundamental Kalkulus For ML](./video/video-thumbnail-calculus-derivative-for-ML.png)](./video/video_core_concept_ml_ai_calculus_derivative.mp4)
 
-Jadi peta babnya:
+**🎯 Kenapa kamu perlu ini:** hampir semua algoritma ML modern dilatih dengan cara yang sama — definisikan *loss function* (seberapa jelek prediksi model), lalu cari parameter yang bikin loss itu sekecil mungkin. Alat buat "mencari yang paling kecil" itu ya kalkulus, spesifiknya **turunan** dan **gradient descent**.
+
+🗺️ Jadi peta babnya:
 
 1. Turunan — intuisi dan definisi
 2. Aturan-aturan turunan (yang bakal sering kamu pakai)
@@ -12,11 +14,11 @@ Jadi peta babnya:
 6. Gradient descent 2D + jebakan local minimum
 7. Koneksi langsung ke ML
 
-> **Prasyarat:** aljabar SMA + bisa Python. Semua code di sini self-contained, tinggal Run All.
+>📌 **Prasyarat:** aljabar SMA + bisa Python. Semua code di sini self-contained, tinggal Run All.
 
 ---
 
-## Nyambung dari yang dipelajari sebelumnya
+## 🔗 Nyambung dari yang dipelajari sebelumnya
 
 Dari yang dipelajari sebelumnya yaitu tentang EDA pada ML yang mana kamu belajar memeriksa dan merapikan data. **Nah**, sebelum membangun model sungguhan, kamu perlu memahami matematika yang bekerja di baliknya. Folder ini mengajarkannya dengan cara yang tidak menakutkan.
 
@@ -26,13 +28,13 @@ Dari yang dipelajari sebelumnya yaitu tentang EDA pada ML yang mana kamu belajar
 
 ---
 
-## Kenalan dulu: bab ini tentang apa?
+## 💡 Kenalan dulu: bab ini tentang apa?
 
 Model machine learning belajar dengan cara mencoba, melihat seberapa salah tebakannya, lalu memperbaiki diri sedikit demi sedikit. Pertanyaan pentingnya: ke arah mana harus memperbaiki, dan seberapa jauh? Di sinilah kalkulus berguna.
 
 Bayangkan kamu berdiri di lereng bukit saat kabut tebal dan ingin turun ke lembah. Kamu tidak bisa melihat lembahnya, tapi kakimu bisa merasakan **kemiringan tanah**. Kamu pun melangkah ke arah yang paling menurun, lalu merasakan lagi, lalu melangkah lagi. Itulah ide seluruh bab ini: kemiringan tanah itu disebut **turunan**, dan cara 'turun langkah demi langkah' itu disebut **gradient descent**. Model ML melatih dirinya persis seperti itu.
 
-**Istilah yang akan kamu temui:**
+**📖 Istilah yang akan kamu temui:**
 
 - **Turunan**: seberapa cepat suatu nilai berubah; di grafik, kemiringan garis
 - **Gradien**: turunan untuk fungsi dengan banyak masukan; arah tanjakan paling curam
@@ -46,7 +48,7 @@ Tidak perlu menghafal istilah di atas sekarang. Kamu akan bertemu tiap istilah d
 
 ---
 
-## 1. Turunan — Intuisi Dulu, Rumus Belakangan
+## 1. 🧠 Turunan — Intuisi Dulu, Rumus Belakangan
 
 **Intuisi:** turunan itu jawaban dari pertanyaan *"kalau input saya geser dikiiit banget, output-nya berubah seberapa cepat?"*
 
@@ -120,7 +122,7 @@ Perhatikan garis hijau di $x=0$: slope-nya nol, dan itu persis titik minimum. **
 
 ---
 
-## 2. Aturan-Aturan Turunan
+## 2. 📐 Aturan-Aturan Turunan
 
 Gak perlu hafal semua, tapi yang di tabel ini bakal muncul terus:
 
@@ -168,7 +170,7 @@ x= 1.5 | numerik: 0.149146 | analitik: 0.149146 | selisih: 1.65e-12
 
 ---
 
-## 3. Chain Rule — Jantungnya Backpropagation
+## 3. ⛓️ Chain Rule — Jantungnya Backpropagation
 
 Kalau fungsi kamu bersarang (fungsi di dalam fungsi), turunannya adalah **perkalian turunan tiap lapisan**:
 
@@ -205,7 +207,7 @@ analitik: 781.6405970099997
 
 ---
 
-## 4. Turunan Parsial dan Gradien
+## 4. ∂ Turunan Parsial dan Gradien
 
 Model ML punya **banyak** parameter (GPT punya miliaran), bukan satu $x$. Fungsi banyak variabel, misal $f(x, y)$, punya **turunan parsial**: turunan terhadap satu variabel sambil pura-pura variabel lain konstanta.
 
@@ -228,7 +230,7 @@ Model ML punya **banyak** parameter (GPT punya miliaran), bukan satu $x$. Fungsi
 
 ---
 
-## 5. Gradient Descent 1D — Dari Nol
+## 5. 📉 Gradient Descent 1D — Dari Nol
 
 Algoritmanya sesimpel ini:
 
@@ -278,7 +280,7 @@ plt.show()
 #### Output:
 ![alt text](./images/image-gradient-descent-konvergen.png)
 
-### Learning rate itu hyperparameter paling sensitif
+### ⚙️ Learning rate itu hyperparameter paling sensitif
 
 Eksperimen: fungsi yang sama, learning rate beda-beda.
 
@@ -314,7 +316,7 @@ plt.tight_layout(); plt.show()
 
 ---
 
-## 6. Gradient Descent 2D + Jebakan Local Minimum
+## 6. ⚠️ Gradient Descent 2D + Jebakan Local Minimum
 
 Naik dimensi: sekarang parameter kita $(x, y)$, update-nya pakai gradien:
 
@@ -368,7 +370,7 @@ plt.show()
 
 ---
 
-## 7. Koneksi ke ML — Rangkuman
+## 7. 📝 Koneksi ke ML — Rangkuman
 
 | Konsep kalkulus | Perannya di ML |
 |---|---|
