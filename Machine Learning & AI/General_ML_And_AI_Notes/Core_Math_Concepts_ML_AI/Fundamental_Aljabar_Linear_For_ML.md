@@ -248,11 +248,11 @@ Ini insight yang bikin aljabar linear "klik": **matriks bukan sekadar tabel angk
 
 Beberapa transformasi klasik di 2D:
 
-| Matriks                                                                            | Efek                    |
-| ---------------------------------------------------------------------------------- | ----------------------- |
-| $$\begin{bmatrix}s & 0\\0 & s\end{bmatrix}$$                                       | Scaling (zoom) $s$ kali |
-| $$\begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}$$ | Rotasi sebesar $\theta$ |
-| $$\begin{bmatrix}1 & k\\0 & 1\end{bmatrix}$$                                       | Shear (miringkan)       |
+|                                       Matriks                                       | Efek                            |
+| :---------------------------------------------------------------------------------: | :------------------------------ |
+|                   $\begin{bmatrix} s & 0 \\ 0 & s \end{bmatrix}$                    | Scaling (zoom) sebesar $s$ kali |
+| $\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$ | Rotasi sebesar $\theta$         |
+|                   $\begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}$                    | Shear (memiringkan)             |
 
 Trik membaca matriks: **kolom pertama = ke mana arah sumbu-x pindah, kolom kedua = ke mana sumbu-y pindah.** Semua titik lain ikut konsisten.
 
