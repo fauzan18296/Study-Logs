@@ -2,7 +2,7 @@
 
 [![Tonton Video Fundamental Aljabar Linear For ML](./video/video-thumbnail-fundamental-aljabar-linear-for-ML.png)](./video/video_core_concept_ml_ai_aljabar_linear.mp4)
 
-**🎯 Kenapa kamu perlu ini:** di ML, *semuanya* adalah array angka. Dataset kamu = matriks. Gambar = tensor. Kata "kucing" di LLM = vektor. Satu layer neural network = perkalian matriks. GPU dipuja-puja justru karena jago ngalikan matriks. Jadi aljabar linear bukan "materi pendukung" — ini bahasa ibunya ML.
+**🎯 Kenapa kamu perlu ini:** di ML, _semuanya_ adalah array angka. Dataset kamu = matriks. Gambar = tensor. Kata "kucing" di LLM = vektor. Satu layer neural network = perkalian matriks. GPU dipuja-puja justru karena jago ngalikan matriks. Jadi aljabar linear bukan "materi pendukung" — ini bahasa ibunya ML.
 
 🗺️ Peta bab:
 
@@ -50,12 +50,12 @@ Tidak perlu menghafal istilah di atas sekarang. Kamu akan bertemu tiap istilah d
 
 ## 1. 🧱 Hierarki: Skalar → Vektor → Matriks → Tensor
 
-| Objek | Dimensi | Contoh di ML | NumPy shape |
-|---|---|---|---|
-| **Skalar** | 0D | learning rate = `0.01` | `()` |
-| **Vektor** | 1D | embedding satu kata | `(768,)` |
-| **Matriks** | 2D | dataset (baris=sampel, kolom=fitur) | `(1000, 20)` |
-| **Tensor** | 3D+ | batch gambar RGB | `(32, 224, 224, 3)` |
+| Objek       | Dimensi | Contoh di ML                        | NumPy shape         |
+| ----------- | ------- | ----------------------------------- | ------------------- |
+| **Skalar**  | 0D      | learning rate = `0.01`              | `()`                |
+| **Vektor**  | 1D      | embedding satu kata                 | `(768,)`            |
+| **Matriks** | 2D      | dataset (baris=sampel, kolom=fitur) | `(1000, 20)`        |
+| **Tensor**  | 3D+     | batch gambar RGB                    | `(32, 224, 224, 3)` |
 
 Intinya satu: **tensor itu istilah umum buat semuanya** — skalar cuma tensor 0D, vektor tensor 1D, dst. (Detail tensor dibedah di Bab 6.)
 
@@ -63,6 +63,8 @@ Intinya satu: **tensor itu istilah umum buat semuanya** — skalar cuma tensor 0
 
 - **Titik** di ruang: koordinat $(2, 3)$ di ruang 2D. Embedding kata = titik di ruang 768D.
 - **Panah** dari origin: punya arah dan panjang. Berguna buat mikirin operasi.
+
+![alt text](./images/illustrations/aljabar-linear-concepts/image-illustration-hierarki-data.png)
 
 ```python
 import numpy as np
@@ -78,6 +80,7 @@ for nama, arr in [('skalar', skalar), ('vektor', vektor), ('matriks', matriks), 
 ```
 
 #### Output:
+
 ```
 skalar   | ndim=0 | shape=()
 vektor   | ndim=1 | shape=(3,)
@@ -106,14 +109,16 @@ Geometris: penjumlahan = sambung panah ujung-ke-ujung. Perkalian skalar = perpan
 Hasilnya **satu angka** (skalar). Ada dua cara memaknainya:
 
 1. **Aljabar:** kalikan elemen sejajar, jumlahkan. Simpel.
-2. **Geometri:** $\vec{a} \cdot \vec{b} = \|\vec{a}\| \|\vec{b}\| \cos\theta$ — mengukur *seberapa searah* dua vektor:
+2. **Geometri:** $\vec{a} \cdot \vec{b} = \|\vec{a}\| \|\vec{b}\| \cos\theta$ — mengukur _seberapa searah_ dua vektor:
    - Searah → dot product besar positif
    - Tegak lurus → **nol**
    - Berlawanan → negatif
 
 **Kenapa kamu harus peduli:** "seberapa mirip dua embedding" di semantic search, recommendation system, dan attention di transformer — semuanya dot product. Attention di GPT itu literally $QK^T$: dot product antara query dan key.
 
-```python 
+![alt text](./images/illustrations/aljabar-linear-concepts/image-ilustration-dot-product.png)
+
+```python
 a = np.array([2, 3])
 b = np.array([4, 1])
 searah      = np.array([4, 6])    # a dikali 2
@@ -127,6 +132,7 @@ print("a · lawan       =", a @ lawan)         # negatif
 ```
 
 #### Output:
+
 ```
 a · b           = 11
 a · searah      = 26
@@ -154,6 +160,8 @@ Ada juga **L1** ($\sum |a_i|$) — dipakai di regularisasi Lasso. L2 dipakai di 
 
 Kenapa dinormalisasi? Biar yang diukur murni **arah** (makna), bukan panjang. Dua dokumen bisa beda panjang tapi topiknya sama — cosine similarity nangkep itu.
 
+![alt text](./images/illustrations/aljabar-linear-concepts/image-illustration-norm-and-cosine.png)
+
 ```python
 def cos_sim(a, b):
     return (a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))
@@ -168,6 +176,7 @@ print("sim(kucing, laptop) =", cos_sim(kucing, laptop).round(3), " ← beda topi
 ```
 
 #### Output:
+
 ```
 sim(kucing, anjing) = 0.983  ← mirip
 sim(kucing, laptop) = 0.237  ← beda topik
@@ -189,6 +198,8 @@ sim(kucing, laptop) = 0.237  ← beda topik
 
 **Di ML:** satu layer neural network = $XW + b$. $X$ = batch data `(batch, fitur_in)`, $W$ = bobot `(fitur_in, fitur_out)`. Error shape mismatch yang bakal sering kamu temui itu ya pelanggaran aturan dimensi tengah ini.
 
+![alt text](./images/illustrations/aljabar-linear-concepts/image-illustration-perkalian-matriks.png)
+
 ```python
 A = np.array([[1, 2], [3, 4]])
 B = np.array([[5, 6], [7, 8]])
@@ -203,6 +214,7 @@ print("\n(32,10) @ (10,4) →", (X @ W).shape)
 ```
 
 #### Output:
+
 ```
 A @ B =
  [[19 22]
@@ -214,7 +226,7 @@ B @ A =
 (32,10) @ (10,4) → (32, 4)
 ```
 
-```python 
+```python
 """ Yang ini ERROR — dimensi tengah gak ketemu. Baca pesan errornya, kamu bakal sering lihat ini."""
 try:
     np.random.randn(32, 10) @ np.random.randn(4, 10)
@@ -223,6 +235,7 @@ except ValueError as e:
 ```
 
 #### Output:
+
 ```
 ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 4 is different from 10)
 ```
@@ -235,13 +248,15 @@ Ini insight yang bikin aljabar linear "klik": **matriks bukan sekadar tabel angk
 
 Beberapa transformasi klasik di 2D:
 
-| Matriks | Efek |
-|---|---|
-| $\begin{bmatrix}s & 0\\0 & s\end{bmatrix}$ | Scaling (zoom) $s$ kali |
+| Matriks                                                                          | Efek                    |
+| -------------------------------------------------------------------------------- | ----------------------- |
+| $\begin{bmatrix}s & 0\\0 & s\end{bmatrix}$                                       | Scaling (zoom) $s$ kali |
 | $\begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}$ | Rotasi sebesar $\theta$ |
-| $\begin{bmatrix}1 & k\\0 & 1\end{bmatrix}$ | Shear (miringkan) |
+| $\begin{bmatrix}1 & k\\0 & 1\end{bmatrix}$                                       | Shear (miringkan)       |
 
 Trik membaca matriks: **kolom pertama = ke mana arah sumbu-x pindah, kolom kedua = ke mana sumbu-y pindah.** Semua titik lain ikut konsisten.
+
+![alt text](./images/illustrations/aljabar-linear-concepts/image-illustration-matriks-transformasi-ruang.png)
 
 ```python
 # Transformasikan sekumpulan titik (bentuk kotak) biar efeknya kelihatan
@@ -263,6 +278,7 @@ plt.tight_layout(); plt.show()
 ```
 
 #### Output:
+
 ![alt text](./images/image-matriks-transformasi-ruang.png)
 
 > **Koneksi ML:** neural network itu rangkaian transformasi linear (matriks $W$) diselingi fungsi non-linear (ReLU dll). Modelnya "belajar" = mencari transformasi yang memindahkan data mentah ke ruang di mana kelas-kelasnya gampang dipisahkan.
@@ -275,9 +291,11 @@ plt.tight_layout(); plt.show()
 
 **Transpose $A^T$** — baris jadi kolom. Properti penting: $(AB)^T = B^T A^T$ (urutan kebalik!). Di ML sering muncul buat menyesuaikan shape, misal $X^T X$ di regresi linear.
 
-**Invers $A^{-1}$** — "undo"-nya transformasi: $A^{-1}A = I$. Gak semua matriks punya invers — yang gepeng (determinan = 0, alias *singular*) informasinya hilang, gak bisa di-undo.
+**Invers $A^{-1}$** — "undo"-nya transformasi: $A^{-1}A = I$. Gak semua matriks punya invers — yang gepeng (determinan = 0, alias _singular_) informasinya hilang, gak bisa di-undo.
 
 **Determinan** — berapa kali lipat transformasi mengubah luas/volume. $\det = 0$ artinya ruang digepengkan ke dimensi lebih rendah → gak bisa dibalikin.
+
+![alt text](./images/illustrations/aljabar-linear-concepts/image-illustration-matriks-spesial.png)
 
 ```python
 A = np.array([[3., 1.], [2., 4.]])
@@ -291,6 +309,7 @@ print("\ndet(singular) =", np.linalg.det(singular).round(6), "→ gak bisa di-in
 ```
 
 #### Output:
+
 ```
 det(A) = 10.0
 A @ A_inv =
@@ -317,7 +336,9 @@ Baca: "dikalikan matriks $A$, si $\vec{v}$ efeknya cuma kayak dikali skalar $\la
 - **PCA** (dimensionality reduction): eigenvector dari covariance matrix = arah-arah dengan variasi data terbesar. Ambil beberapa arah teratas → kompres data dari ratusan fitur ke beberapa saja tanpa banyak kehilangan informasi.
 - **Stabilitas sistem & PageRank Google** juga urusannya sama eigenvector.
 
-```python 
+![alt text](./images/illustrations/aljabar-linear-concepts/image-illustration-eigenvalue-and-eigenvector.png)
+
+```python
 A = np.array([[3., 1.], [0., 2.]])
 eigvals, eigvecs = np.linalg.eig(A)
 print("eigenvalues :", eigvals)
@@ -330,6 +351,7 @@ for i in range(2):
 ```
 
 #### Output:
+
 ```
 eigenvalues : [3. 2.]
 
@@ -346,18 +368,20 @@ v2 = [-0.707  0.707]
 
 ## 8. 📦 SVD — Dekomposisi Paling Berguna
 
-**Singular Value Decomposition** membongkar matriks *apa pun* (gak harus persegi) jadi tiga bagian:
+**Singular Value Decomposition** membongkar matriks _apa pun_ (gak harus persegi) jadi tiga bagian:
 
 $$A = U \Sigma V^T$$
 
 - $U, V$ = rotasi (matriks ortogonal)
-- $\Sigma$ = diagonal berisi *singular values*, terurut dari terbesar
+- $\Sigma$ = diagonal berisi _singular values_, terurut dari terbesar
 
-**Intuisinya:** singular value = "seberapa penting" tiap komponen. Buang yang kecil → dapat aproksimasi *low-rank*: versi kompres dari matriks yang mempertahankan struktur utamanya.
+**Intuisinya:** singular value = "seberapa penting" tiap komponen. Buang yang kecil → dapat aproksimasi _low-rank_: versi kompres dari matriks yang mempertahankan struktur utamanya.
 
 **Di ML:** PCA di balik layar pakai SVD, sistem rekomendasi (matrix factorization), kompresi model, dan **LoRA** — teknik fine-tuning LLM hemat memori — intinya asumsi bahwa update bobot itu low-rank.
 
-``` python
+![alt text](./images/illustrations/aljabar-linear-concepts/image-illustration-svd.png)
+
+```python
 # Demo: kompresi "gambar" pakai SVD (gambar sintetis biar gak perlu download)
 n = 256
 yy, xx = np.mgrid[0:n, 0:n] / n
@@ -378,21 +402,22 @@ plt.tight_layout(); plt.show()
 ```
 
 #### Output:
+
 ![alt text](./images/image-svd--Dekomposisi-Paling-Berguna.png)
 
 ---
 
 ## 📝 Rangkuman + Koneksi ke ML
 
-| Konsep | Perannya di ML |
-|---|---|
-| Vektor | Embedding, fitur, gradien |
-| Dot product | Similarity, attention ($QK^T$), inti perkalian matriks |
-| Cosine similarity | Semantic search, recommendation |
-| Perkalian matriks | Layer neural network ($XW+b$), kerjaan utama GPU |
-| Transformasi linear | Cara mikirin apa yang layer lakukan ke data |
-| Eigenvector | PCA, PageRank |
-| SVD | Kompresi, rekomendasi, LoRA |
+| Konsep              | Perannya di ML                                         |
+| ------------------- | ------------------------------------------------------ |
+| Vektor              | Embedding, fitur, gradien                              |
+| Dot product         | Similarity, attention ($QK^T$), inti perkalian matriks |
+| Cosine similarity   | Semantic search, recommendation                        |
+| Perkalian matriks   | Layer neural network ($XW+b$), kerjaan utama GPU       |
+| Transformasi linear | Cara mikirin apa yang layer lakukan ke data            |
+| Eigenvector         | PCA, PageRank                                          |
+| SVD                 | Kompresi, rekomendasi, LoRA                            |
 
 **TL;DR:** data = tensor, model = rangkaian transformasi matriks, similarity = dot product. Tiga kalimat itu udah 80% aljabar linear yang kepake sehari-hari di ML.
 
